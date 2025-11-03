@@ -1,0 +1,54 @@
+{% set roles = user_roles or [] %}
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{ feature_name }}</title>
+		<style>
+			body {
+				font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+				background: #15181e;
+				color: #e6e8ee;
+				margin: 0;
+				padding: 32px;
+			}
+			.wrap {
+				max-width: 900px;
+				margin: 0 auto;
+			}
+			.card {
+				background: #1b2029;
+				border: 1px solid #232b37;
+				border-radius: 14px;
+				padding: 18px;
+			}
+			a {
+				color: #a9c6ff;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			{% if not_found %}
+			<h2>Not Found</h2>
+			<p>Unknown feature: <code>{{ slug }}</code></p>
+			<p><a href="/dashboard">← Back to dashboard</a></p>
+			{% elif not allowed %}
+			<h2>Access restricted</h2>
+			<p>You need one of these roles: <b>{{ required_roles }}</b></p>
+			<p><a href="/dashboard">← Back to dashboard</a></p>
+			{% else %}
+			<h1>{{ feature_name }}</h1>
+			<div class="card">
+				<p>
+					This is a placeholder page for <b>{{ feature_name }}</b>. Replace this with the
+					real module UI for this icon.
+				</p>
+				<p>Your roles: {{ roles|join(", ") }}</p>
+			</div>
+			<p style="margin-top: 14px"><a href="/dashboard">← Back to dashboard</a></p>
+			{% endif %}
+		</div>
+	</body>
+</html>

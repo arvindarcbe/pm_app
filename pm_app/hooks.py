@@ -57,7 +57,8 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+# pm_app/pm_app/hooks.py
+home_page = "dashboard"
 
 # website user home page (by Role)
 # role_home_page = {
